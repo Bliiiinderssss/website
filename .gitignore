@@ -1,0 +1,15 @@
+# Secrets — NE JAMAIS publier (mot de passe base de données + admin)
+config.php
+
+# Dossier d'upload : on ignore le contenu (images d'articles, vidéos…)
+# mais on garde le .htaccess nécessaire au blog.
+uploads/*
+!uploads/.htaccess
+
+# Divers
+.DS_Store
+Thumbs.db
+node_modules/
+.vercel
+nul
+*.log

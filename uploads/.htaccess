@@ -1,0 +1,5 @@
+# Dossier des images d'articles : on n'y exécute JAMAIS de script.
+Options -Indexes
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|pht|phar|cgi|pl|py|asp|aspx|sh|exe|html?)$">
+  Require all denied
+</FilesMatch>

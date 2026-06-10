@@ -1,0 +1,32 @@
+# ============================================================
+#  GEST'IMMO — Réécriture d'URL + sécurité (Apache / OVH)
+# ============================================================
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- URLs propres du blog (bon pour le SEO) ---
+  #   /blog              -> blog.php
+  #   /blog/mon-article  -> article.php?slug=mon-article
+  RewriteRule ^blog/?$            blog.php            [L,QSA]
+  RewriteRule ^blog/([a-z0-9\-]+)/?$  article.php?slug=$1 [L,QSA]
+  RewriteRule ^admin/?$           admin/index.php     [L,QSA]
+  RewriteRule ^sitemap\.xml$      sitemap.php         [L]
+</IfModule>
+
+# --- Bloque l'accès direct aux fichiers sensibles ---
+<FilesMatch "^(config|db|lib)\.php$">
+  Require all denied
+</FilesMatch>
+<Files "schema.sql">
+  Require all denied
+</Files>
+
+# --- En-têtes de sécurité ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
