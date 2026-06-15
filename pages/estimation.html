@@ -6,7 +6,7 @@
 <link rel="icon" type="image/x-icon" href="../assets/cle.ico" />
 
 <!-- Sécurité : politique de contenu (CSP) + referrer -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api-adresse.data.gouv.fr; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Estimer mon bien · GEST'IMMO</title>
 <meta name="description" content="Estimez votre bien en 90 secondes : adresse, surface, état, atouts. Une fourchette de prix juste fondée sur les données DVF, INSEE et observatoires locaux." />
@@ -57,9 +57,7 @@
       </div>
     </div>
     <a href="assurances.html" class="nav-link">Assurances</a>
-      <a href="/blog" class="nav-link">Actualités</a>
     <a href="etat-des-lieux.html" class="nav-link">État des lieux</a>
-    <a href="a-propos.html" class="nav-link">À propos</a>
     <a href="rejoindre.html" class="nav-link">Recrutement</a>
   </nav>
   <div class="header-cta">
@@ -120,7 +118,26 @@
         <div class="field"><label>Atouts</label>
           <div class="type-toggle multi" id="atouts"><button class="active">Balcon</button><button class="active">Lumineux</button><button>Parking</button><button>Cave</button><button>Ascenseur</button></div>
         </div>
-        <button id="recalc" type="button" class="btn btn-primary btn-lg" style="margin-top:20px; width:100%">Recalculer l'estimation</button>
+        <form id="estMailForm" action="https://formsubmit.co/contact@gestimmo-france.fr" method="POST" style="margin-top:20px">
+          <!-- Réglages Formsubmit (envoi à l'admin) -->
+          <input type="hidden" name="_subject" value="Demande de détail d'estimation — GEST'IMMO" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" id="nextUrl" value="../index.html" />
+          <input type="hidden" name="_autoresponse" value="Bonjour, merci pour votre demande d'estimation chez GEST'IMMO. Nous avons bien reçu les caractéristiques de votre bien : un conseiller local vous transmet le détail complet de l'estimation sous 2h ouvrées. À très vite — l'équipe GEST'IMMO." />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0" aria-hidden="true" />
+          <!-- Caractéristiques de l'estimation, remplies à l'envoi -->
+          <input type="hidden" name="Adresse" id="f_adresse" />
+          <input type="hidden" name="Type de bien" id="f_type" />
+          <input type="hidden" name="Surface" id="f_surface" />
+          <input type="hidden" name="Estimation" id="f_estimation" />
+          <input type="hidden" name="Prix au m²" id="f_prixm" />
+          <input type="hidden" name="Loyer mensuel potentiel" id="f_loyer" />
+          <input type="hidden" name="Rendement brut" id="f_rdt" />
+          <input type="hidden" name="Ville" id="f_ville" />
+          <div class="field" style="margin-bottom:12px"><label>Votre e-mail pour recevoir le détail</label><input type="email" name="Email" placeholder="vous@email.com" required /></div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Recevoir le détail par e-mail</button>
+        </form>
       </div>
       <div class="est-right est-result">
         <div class="lbl">Estimation GEST'IMMO · <span id="estCity">Lyon</span> ⬤</div>
@@ -131,7 +148,7 @@
           <div class="est-bar"><div class="top"><span>Loyer mensuel potentiel</span><span><b id="loyer">1 480 €</b></span></div><div class="track"><div class="fill" id="fillLoyer" style="width:65%"></div></div></div>
           <div class="est-bar"><div class="top"><span>Rendement brut</span><span><b id="rendement">3,66 %</b></span></div><div class="track"><div class="fill" id="fillRdt" style="width:55%"></div></div></div>
         </div>
-        <div class="micro">Recalcul basé sur <b style="color:var(--ink)">10 248 627</b> transactions, DVF + INSEE + observatoires locaux.</div>
+        <div class="micro">Estimation basée sur <b style="color:var(--ink)">10 248 627</b> transactions, DVF + INSEE + observatoires locaux.</div>
       </div>
     </div>
   </div>
@@ -177,7 +194,7 @@
   </div>
 </section>
 
-<footer class="footer"><div class="wrap"><div class="bottom" style="border:none;padding-top:0">© 2026 GEST'IMMO · L'investissement en plus simple · <a href="mentions-legales.html">Mentions légales</a> · <a href="../index.html">Retour à l'accueil</a></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="bottom" style="border:none;padding-top:0">© 2026 GEST'IMMO · L'investissement en plus simple · <a href="a-propos.html">À propos</a> · <a href="/blog">Actualités</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="../index.html">Retour à l'accueil</a></div></div></footer>
 
 <script>
   const surface = document.getElementById('surface'),
@@ -186,8 +203,7 @@
         etage = document.getElementById('etage'),
         atouts = document.getElementById('atouts'),
         address = document.getElementById('address'),
-        acList = document.getElementById('acList'),
-        recalc = document.getElementById('recalc');
+        acList = document.getElementById('acList');
   const estValue = document.getElementById('estValue'),
         estLow = document.getElementById('estLow'),
         estHigh = document.getElementById('estHigh'),
@@ -247,7 +263,24 @@
     el.addEventListener('input', compute);
     el.addEventListener('change', compute);
   });
-  recalc.addEventListener('click', compute);
+  // Formulaire « Recevoir le détail par e-mail » : redirection + valeurs de l'estimation
+  (function(){
+    var form = document.getElementById('estMailForm');
+    if(!form) return;
+    var next = document.getElementById('nextUrl'); if(next){ next.value = location.origin + '/pages/merci.html'; }
+    function val(id){ var el = document.getElementById(id); return el ? el.textContent.trim() : ''; }
+    form.addEventListener('submit', function(){
+      var typeBtn = document.querySelector('#typeToggle button.active');
+      document.getElementById('f_adresse').value = address.value;
+      document.getElementById('f_type').value = typeBtn ? typeBtn.textContent.trim() : '';
+      document.getElementById('f_surface').value = (surface.value || '') + ' m²';
+      document.getElementById('f_estimation').value = val('estValue');
+      document.getElementById('f_prixm').value = val('pricePerM');
+      document.getElementById('f_loyer').value = val('loyer');
+      document.getElementById('f_rdt').value = val('rendement');
+      document.getElementById('f_ville').value = val('estCity');
+    });
+  })();
 
   document.getElementById('typeToggle').addEventListener('click', e => {
     const b = e.target.closest('button'); if(!b) return;
