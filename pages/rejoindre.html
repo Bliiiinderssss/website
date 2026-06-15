@@ -6,7 +6,7 @@
 <link rel="icon" type="image/x-icon" href="../assets/cle.ico" />
 
 <!-- Sécurité : politique de contenu (CSP) + referrer -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Recrutement · Rejoindre GEST'IMMO</title>
 <meta name="description" content="Devenez conseiller immobilier indépendant chez GEST'IMMO : jusqu'à 95 % de commission, formation continue, outils fournis, sans apport. Soyez votre patron — déposez votre candidature." />
@@ -171,18 +171,77 @@
   </div>
 </section>
 
-<!-- CTA CANDIDATURE -->
-<section class="cta-band" id="candidature">
-  <img class="section-bg" src="../assets/img/photo-1521737604893-d14cc237f11d-w1600-e27f97.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
+<!-- CANDIDATURE (formulaire envoyé à l'admin) -->
+<section id="candidature" style="background:var(--bone)">
   <div class="wrap">
-    <div class="grid">
-      <div>
-        <h2 class="display" style="color:white">Prêt à nous rejoindre ?<br /><em class="italic" style="color:rgba(255,255,255,0.85)">Sans engagement.</em></h2>
-        <p id="webinaire">Déposez votre candidature en précisant votre situation, ou inscrivez-vous d'abord au webinaire de présentation de 30 minutes. Nous vous recontactons par e-mail avec toutes les informations.</p>
-      </div>
-      <div class="actions">
-        <a href="mailto:contact@gestimmo-france.fr?subject=Candidature%20conseiller%20immobilier&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20rejoindre%20GEST'IMMO%20comme%20conseiller%20immobilier.%0A%0AMa%20situation%20actuelle%20%3A%20%0AMa%20ville%20%3A%20%0AMon%20t%C3%A9l%C3%A9phone%20%3A%20%0A%0AMerci." class="btn btn-lg" style="background:white; color:var(--blue)">Déposer ma candidature</a>
-        <a href="mailto:contact@gestimmo-france.fr?subject=Inscription%20webinaire%20GEST'IMMO" class="btn btn-lg" style="background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.3)">M'inscrire au webinaire</a>
+    <div class="contact-grid">
+      <form class="contact-form" id="candidatureForm" action="https://formsubmit.co/contact@gestimmo-france.fr" method="POST" enctype="multipart/form-data">
+        <span class="eyebrow">Candidature</span>
+        <h3 class="display" style="margin:14px 0 10px; font-size:28px">Déposez votre candidature.</h3>
+        <p style="color:var(--muted); font-size:14px; margin:0 0 24px">Joignez votre CV si vous le souhaitez — c'est sans engagement.</p>
+
+        <!-- Réglages Formsubmit (envoi à l'admin) -->
+        <input type="hidden" name="_subject" value="Nouvelle candidature conseiller — GEST'IMMO" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="nextUrl" value="../index.html" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0" aria-hidden="true" />
+
+        <div class="field-row">
+          <div class="field"><label>Prénom</label><input type="text" name="Prénom" placeholder="Camille" required /></div>
+          <div class="field"><label>Nom</label><input type="text" name="Nom" placeholder="Martin" required /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Email</label><input type="email" name="Email" placeholder="camille@email.com" required /></div>
+          <div class="field"><label>Téléphone</label><input type="tel" name="Téléphone" placeholder="06 12 34 56 78" /></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label>Ville</label><input type="text" name="Ville" placeholder="Lyon, Paris, Bordeaux..." /></div>
+          <div class="field"><label>Votre profil</label>
+            <select name="Profil" style="padding:14px 16px; border:1px solid var(--line); border-radius:var(--r-md); font-family:inherit; font-size:14.5px; color:var(--ink); background:var(--bone)">
+              <option>Agent expérimenté</option>
+              <option>Professionnel de l'immobilier en activité</option>
+              <option>En reconversion</option>
+              <option>Débutant motivé</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field"><label>CV (PDF ou Word · facultatif)</label>
+          <input type="file" name="CV" accept=".pdf,.doc,.docx" style="padding:12px 14px; border:1px solid var(--line); border-radius:var(--r-md); font-family:inherit; font-size:13.5px; color:var(--ink); background:var(--bone)" />
+        </div>
+
+        <div class="field"><label>Votre message (facultatif)</label>
+          <textarea name="Message" rows="4" style="padding:14px 16px; border:1px solid var(--line); border-radius:var(--r-md); font-family:inherit; font-size:14.5px; color:var(--ink); background:var(--bone); resize:vertical;" placeholder="Quelques mots sur votre parcours et vos motivations..."></textarea>
+        </div>
+
+        <div class="field" style="flex-direction:row; align-items:flex-start; gap:10px; font-size:13px; color:var(--muted); margin-top:4px">
+          <input type="checkbox" id="webinaire" name="Souhaite le webinaire" value="Oui" style="margin-top:4px" />
+          <label for="webinaire" style="flex:1">Je souhaite d'abord m'inscrire au webinaire de présentation de 30 minutes.</label>
+        </div>
+
+        <div class="field" style="flex-direction:row; align-items:flex-start; gap:10px; font-size:12.5px; color:var(--muted); margin-top:4px">
+          <input type="checkbox" id="rgpd" required style="margin-top:4px" />
+          <label for="rgpd" style="flex:1">J'accepte que mes données soient traitées par GEST'IMMO dans le cadre de ma candidature. <a href="mentions-legales.html#donnees-personnelles" style="color:var(--blue)">Politique de confidentialité</a>.</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="margin-top:16px; width:100%">Envoyer ma candidature</button>
+      </form>
+
+      <div class="contact-info">
+        <div class="block">
+          <h5>Prêt à nous rejoindre ?</h5>
+          <p>Déposez votre candidature en précisant votre situation. Nous vous recontactons par e-mail avec toutes les informations sur l'activité et les prochaines étapes.</p>
+        </div>
+        <div class="block">
+          <h5>Sans engagement</h5>
+          <p>Le webinaire de 30 minutes et le premier échange sont gratuits et sans engagement. Cochez la case dédiée pour y accéder en priorité.</p>
+        </div>
+        <div class="block">
+          <h5>Ce qui vous attend</h5>
+          <p>Commission jusqu'à 95 %, sans apport, outils fournis, formation illimitée et un parrain dédié dès le lancement.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -239,6 +298,17 @@
   })();
 </script>
 
+<script>
+  // Redirection après envoi : page « Merci » sur le même domaine (local comme en ligne)
+  (function(){ var n = document.getElementById('nextUrl'); if(n){ n.value = location.origin + '/pages/merci.html'; } })();
+
+  // Les boutons « M'inscrire au webinaire » pré-cochent la case dédiée du formulaire
+  (function(){
+    function checkWeb(){ var c = document.getElementById('webinaire'); if(c){ c.checked = true; } }
+    document.querySelectorAll('a[href="#webinaire"]').forEach(function(a){ a.addEventListener('click', checkWeb); });
+    if(location.hash === '#webinaire') checkWeb();
+  })();
+</script>
 <script>(function(){document.querySelectorAll(".two-col").forEach(function(b,i){if(i%2===1)b.classList.add("reverse");});document.querySelectorAll(".sect-head").forEach(function(b,i){var m=i%3;if(m===1)b.classList.add("reverse");else if(m===2)b.classList.add("center");});})();</script>
 <script>(function(){var f=(location.pathname.split("/").pop()||"").toLowerCase();document.querySelectorAll(".nav .nav-item.has-menu").forEach(function(it){if([].some.call(it.querySelectorAll("a"),function(a){return (a.getAttribute("href")||"").toLowerCase()===f;}))it.querySelector(".nav-link").classList.add("nav-active");});document.querySelectorAll(".nav > .nav-link").forEach(function(a){if((a.getAttribute("href")||"").toLowerCase()===f)a.classList.add("nav-active");});})();</script>
 <script defer src="../assets/ui.js?v=2"></script>

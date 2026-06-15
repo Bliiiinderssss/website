@@ -6,7 +6,7 @@
 <link rel="icon" type="image/x-icon" href="../assets/cle.ico" />
 
 <!-- Sécurité : politique de contenu (CSP) + referrer -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Contact · GEST'IMMO</title>
 <link rel="preload" href="../assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,7 +77,7 @@
         <p class="lead">Premier rendez-vous gratuit, sans engagement. Décrivez-nous votre projet — nous vous mettons en relation avec le bon expert.</p>
       </div>
       <div class="right-meta">
-        <div class="row"><span class="k">Email</span><span class="v" style="font-size:14px; color:var(--blue)">contact@gestimmo-presta.fr</span></div>
+        <div class="row"><span class="k">Email</span><span class="v" style="font-size:14px; color:var(--blue)">contact@gestimmo-france.fr</span></div>
         <div class="row"><span class="k">Rappel</span><span class="v" style="font-size:18px">&lt; 2h ouvrées</span></div>
         <div class="row"><span class="k">Horaires</span><span class="v" style="font-size:14px">Lun–Sam · 9h–19h</span></div>
       </div>
@@ -89,11 +89,21 @@
 <section>
   <div class="wrap">
     <div class="contact-grid">
-      <form class="contact-form" onsubmit="event.preventDefault(); document.getElementById('sent').style.display='flex'; this.style.display='none';">
+      <form class="contact-form" id="contactForm" action="https://formsubmit.co/contact@gestimmo-france.fr" method="POST">
         <span class="eyebrow">Formulaire</span>
         <h3 class="display" style="margin:14px 0 28px; font-size:28px">Décrivez votre projet.</h3>
 
+        <!-- Réglages Formsubmit (envoi à l'admin) -->
+        <input type="hidden" name="_subject" value="Nouvelle demande de contact — GEST'IMMO" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <!-- _next : page de remerciement (URL absolue construite au chargement) -->
+        <input type="hidden" name="_next" id="nextUrl" value="../index.html" />
+        <!-- Anti-spam : champ piège, laissé vide par les humains -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0" aria-hidden="true" />
+
         <div class="field"><label>Mon projet concerne</label>
+          <input type="hidden" name="Sujet du projet" id="sujetProjet" value="Investir" />
           <div class="type-toggle">
             <button type="button" class="active">Investir</button>
             <button type="button">Vendre</button>
@@ -104,18 +114,18 @@
         </div>
 
         <div class="field-row">
-          <div class="field"><label>Prénom</label><input type="text" placeholder="Camille" /></div>
-          <div class="field"><label>Nom</label><input type="text" placeholder="Martin" /></div>
+          <div class="field"><label>Prénom</label><input type="text" name="Prénom" placeholder="Camille" required /></div>
+          <div class="field"><label>Nom</label><input type="text" name="Nom" placeholder="Martin" required /></div>
         </div>
         <div class="field-row">
-          <div class="field"><label>Email</label><input type="email" placeholder="camille@email.com" required /></div>
-          <div class="field"><label>Téléphone</label><input type="tel" placeholder="06 12 34 56 78" /></div>
+          <div class="field"><label>Email</label><input type="email" name="Email" placeholder="camille@email.com" required /></div>
+          <div class="field"><label>Téléphone</label><input type="tel" name="Téléphone" placeholder="06 12 34 56 78" /></div>
         </div>
 
-        <div class="field"><label>Ville du projet</label><input type="text" id="ville-projet" name="ville" placeholder="Lyon, Paris, Bordeaux..." /></div>
+        <div class="field"><label>Ville du projet</label><input type="text" id="ville-projet" name="Ville" placeholder="Lyon, Paris, Bordeaux..." /></div>
 
         <div class="field"><label>Votre message (facultatif)</label>
-          <textarea rows="4" style="padding:14px 16px; border:1px solid var(--line); border-radius:var(--r-md); font-family:inherit; font-size:14.5px; color:var(--ink); background:var(--bone); resize:vertical;" placeholder="Quelques mots sur votre situation et vos objectifs..."></textarea>
+          <textarea name="Message" rows="4" style="padding:14px 16px; border:1px solid var(--line); border-radius:var(--r-md); font-family:inherit; font-size:14.5px; color:var(--ink); background:var(--bone); resize:vertical;" placeholder="Quelques mots sur votre situation et vos objectifs..."></textarea>
         </div>
 
         <div class="field" style="flex-direction:row; align-items:flex-start; gap:10px; font-size:12.5px; color:var(--muted); margin-top:8px">
@@ -126,16 +136,10 @@
         <button type="submit" class="btn btn-primary btn-lg" style="margin-top:16px; width:100%">Être rappelé sous 2h</button>
       </form>
 
-      <div id="sent" style="display:none; align-items:center; justify-content:center; flex-direction:column; gap:16px; background:var(--bone); border:1px solid var(--line); border-radius:var(--r-xl); padding:60px 40px; text-align:center">
-        <div style="width:60px; height:60px; border-radius:50%; background:var(--blue); color:white; display:grid; place-items:center; font-size:28px">✓</div>
-        <h3 class="display" style="font-size:28px">Message reçu.</h3>
-        <p style="color:var(--muted); max-width:38ch">Un conseiller vous rappelle sous 2h ouvrées.</p>
-      </div>
-
       <div class="contact-info">
         <div class="block">
           <h5>Par email</h5>
-          <p style="color:var(--blue); font-weight:600">contact@gestimmo-presta.fr</p>
+          <p style="color:var(--blue); font-weight:600">contact@gestimmo-france.fr</p>
           <p style="margin-top:6px">Réponse le jour même en période ouvrée</p>
         </div>
         <div class="block">
@@ -145,7 +149,7 @@
         <div class="block">
           <h5>Pro · B2B</h5>
           <p style="font-size:14px">Nourrice locative, EDL externalisé, partenariats</p>
-          <p style="margin-top:6px; color:var(--blue); font-weight:600"><a href="mailto:partenariat@gestimmo-france.fr" style="color:var(--blue)">partenariat@gestimmo-france.fr</a></p>
+          <p style="margin-top:10px"><a href="?sujet=pro#contactForm" class="btn btn-ghost btn-sm" style="color:var(--blue); border-color:var(--blue)">Faire une demande partenariat</a></p>
         </div>
       </div>
     </div>
@@ -170,7 +174,10 @@
 <footer class="footer"><div class="wrap"><div class="bottom" style="border:none;padding-top:0">© 2026 GEST'IMMO · L'investissement en plus simple · <a href="mentions-legales.html">Mentions légales</a> · <a href="../index.html">Retour à l'accueil</a></div></div></footer>
 
 <script>
-  document.querySelectorAll('.type-toggle').forEach(g => g.addEventListener('click', e => { if(e.target.tagName === 'BUTTON'){ g.querySelectorAll('button').forEach(b => b.classList.remove('active')); e.target.classList.add('active'); }}));
+  document.querySelectorAll('.type-toggle').forEach(g => g.addEventListener('click', e => { if(e.target.tagName === 'BUTTON'){ g.querySelectorAll('button').forEach(b => b.classList.remove('active')); e.target.classList.add('active'); var h = document.getElementById('sujetProjet'); if(h) h.value = e.target.textContent.trim(); }}));
+
+  // Redirection après envoi : page « Merci » sur le même domaine (local comme en ligne)
+  (function(){ var n = document.getElementById('nextUrl'); if(n){ n.value = location.origin + '/pages/merci.html'; } })();
 
   // Pré-remplit la ville du projet depuis l'URL (?ville=Lyon) — recherche du hero ou liens du footer
   (function(){
@@ -178,6 +185,26 @@
       var ville = new URLSearchParams(window.location.search).get('ville');
       var input = document.getElementById('ville-projet');
       if(ville && input){ input.value = ville; }
+    } catch(e){}
+  })();
+
+  // Pré-sélectionne le sujet via l'URL (?sujet=pro) — liens « Partenariats · B2B »
+  (function(){
+    try {
+      var sujet = new URLSearchParams(window.location.search).get('sujet');
+      if(!sujet) return;
+      var map = { pro:'Pro · B2B', b2b:'Pro · B2B', partenariat:'Pro · B2B', investir:'Investir', vendre:'Vendre', gestion:'Gestion', autre:'Autre' };
+      var want = (map[sujet.toLowerCase()] || sujet).toLowerCase();
+      var toggle = document.querySelector('.type-toggle');
+      if(!toggle) return;
+      var btns = toggle.querySelectorAll('button');
+      btns.forEach(function(b){
+        if(b.textContent.trim().toLowerCase() === want){
+          btns.forEach(function(x){ x.classList.remove('active'); });
+          b.classList.add('active');
+          var h = document.getElementById('sujetProjet'); if(h){ h.value = b.textContent.trim(); }
+        }
+      });
     } catch(e){}
   })();
 </script>
