@@ -1,0 +1,17 @@
+# Vercel sert ce dépôt en statique et N'EXÉCUTE PAS PHP.
+# Sans cette liste, les .php seraient servis en code source brut (divulgation).
+# Le backend PHP (blog/admin) tourne uniquement sur l'hébergement Apache/OVH.
+
+# Backend PHP
+*.php
+admin/
+schema.sql
+
+# Spécifique Apache (inutile sur Vercel)
+.htaccess
+
+# Outils & docs internes
+serve.py
+deploy.bat
+*.md
+.claude/

@@ -6,14 +6,13 @@ if (current_admin()) { header('Location: /admin/'); exit; }
 $err = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $_SESSION['try'] = (int)($_SESSION['try'] ?? 0);
-    if ($_SESSION['try'] >= 8) {
+    if (login_blocked()) {
         $err = "Trop de tentatives. Patiente quelques minutes avant de réessayer.";
     } elseif (login_attempt(trim($_POST['username'] ?? ''), $_POST['password'] ?? '')) {
-        unset($_SESSION['try']);
+        login_reset_throttle();
         header('Location: /admin/'); exit;
     } else {
-        $_SESSION['try']++;
+        login_register_fail();
         $err = "Identifiant ou mot de passe incorrect.";
     }
 }

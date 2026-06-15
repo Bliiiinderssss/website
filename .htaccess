@@ -27,6 +27,12 @@ DirectoryIndex index.html index.php
 # --- En-têtes de sécurité ---
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  # CSP appliquée à TOUTES les réponses (y compris blog/article/admin générés par PHP,
+  # qui n'ont pas de balise <meta> CSP). connect-src/form-action autorisent
+  # l'autocomplétion d'adresse et l'envoi des formulaires (mêmes sources que vercel.json).
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api-adresse.data.gouv.fr; form-action 'self' https://formsubmit.co; frame-ancestors 'none'; upgrade-insecure-requests"
 </IfModule>
