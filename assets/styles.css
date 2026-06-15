@@ -2754,8 +2754,13 @@ html.nav-open .mt-bars span:nth-child(3) { transform: translateY(-6px) rotate(-4
     opacity: 0; visibility: hidden; transform: translateY(-8px);
     transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0.26s;
     z-index: 90;
+    /* Tiroir fermé : il couvre tout l'écran (position:fixed) et ses méga-menus
+       forcent visibility:visible, ce qui réactiverait la capture des clics par-
+       dessus le contenu de la page (footer, etc.). On coupe donc les événements
+       pointeur tant que le tiroir est fermé. */
+    pointer-events: none;
   }
-  html.nav-open .header .nav { opacity: 1; visibility: visible; transform: none; }
+  html.nav-open .header .nav { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
   /* Le backdrop-filter du header crée un bloc conteneur qui casse le position:fixed
      du tiroir une fois la page défilée (il part hors écran) → on le neutralise
      pendant l'ouverture du menu. */
