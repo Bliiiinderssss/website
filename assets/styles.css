@@ -1358,7 +1358,7 @@ section.large { padding: 120px 0; }
 .footer ul a { font-size: 13.5px; color: var(--muted); transition: color .2s; }
 .footer ul a:hover { color: var(--blue); }
 .footer .bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; font-size: 12.5px; color: var(--muted-2); flex-wrap: wrap; gap: 16px; }
-.footer .bottom .legal { display: flex; gap: 24px; }
+.footer .bottom .legal { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .footer .bottom .legal a { color: var(--muted-2); transition: color .2s; }
 .footer .bottom .legal a:hover { color: var(--blue); }
 .footer .bottom a { color: var(--muted); }
