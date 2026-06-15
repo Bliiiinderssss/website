@@ -61,6 +61,31 @@ function do_logout(){
     session_destroy();
 }
 
+/* ---------------- Anti-bruteforce du login (par IP, persistant) ----------------
+   Le compteur en session était contournable (il suffit de ne pas renvoyer le
+   cookie). On limite donc par IP via un petit fichier, indépendant de la session. */
+function _login_throttle_file(){
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'cli';
+    return sys_get_temp_dir() . '/gimmo_lg_' . hash('sha256', $ip);
+}
+function login_blocked(){
+    $f = _login_throttle_file();
+    if (!is_file($f)) return false;
+    $d = json_decode(@file_get_contents($f), true);
+    if (!is_array($d)) return false;
+    if ((time() - ($d['first'] ?? 0)) > 900) return false; // fenêtre de 15 min expirée
+    return ($d['count'] ?? 0) >= 10;                        // max 10 essais / 15 min
+}
+function login_register_fail(){
+    $f = _login_throttle_file();
+    $d = is_file($f) ? json_decode(@file_get_contents($f), true) : null;
+    if (!is_array($d) || (time() - ($d['first'] ?? 0)) > 900) $d = ['first'=>time(), 'count'=>0];
+    $d['count'] = ($d['count'] ?? 0) + 1;
+    @file_put_contents($f, json_encode($d), LOCK_EX);
+    usleep(300000); // 0,3 s : ralentit nettement un bruteforce
+}
+function login_reset_throttle(){ $f = _login_throttle_file(); if (is_file($f)) @unlink($f); }
+
 /* ---------------- Slugs & dates ---------------- */
 function slugify($s){
     $s = (string)$s;
@@ -200,7 +225,7 @@ function render_head($o){
     echo '<link rel="stylesheet" href="/assets/blog.css?v=1">'."\n";
     echo '<script>document.documentElement.style.visibility=\'visible\'</script>'."\n"; // révèle après le CSS
     if (!empty($o['jsonld'])) {
-        echo '<script type="application/ld+json">'.json_encode($o['jsonld'], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).'</script>'."\n";
+        echo '<script type="application/ld+json">'.json_encode($o['jsonld'], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>'."\n";
     }
     echo "</head>\n";
 }
